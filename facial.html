@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Skin Care Treatments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #1a0a14;
+            border: 1px solid #3a1a2a;
+            border-radius: 30px;
+            margin: 15px 30px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 24px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a.active,
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 300px;
+            background: url('img/facial.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 50px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #ddd;
+            margin-bottom: 20px;
+            max-width: 450px;
+            line-height: 1.6;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: #e91e63;
+            color: #fff;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 40px 40px 20px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* ========== SKIN CARE SERVICES GRID ========== */
+        .skincare-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .skincare-card {
+            text-align: left;
+            max-width: 140px;
+        }
+
+        .skincare-card img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .skincare-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .skincare-card p {
+            font-size: 11px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        /* ========== PRICING TABLE ========== */
+        .pricing-section {
+            padding: 30px 40px;
+        }
+
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #3a1a2a;
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-label {
+            font-size: 12px;
+            color: #e91e63;
+            margin-bottom: 3px;
+        }
+
+        .pricing-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .pricing-left,
+        .pricing-right {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== CUSTOMER TESTIMONIALS ========== */
+        .testimonials-section {
+            padding: 40px 40px;
+        }
+
+        .testimonials-section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .review-card {
+            margin-bottom: 25px;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .review-header img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-header .name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .review-header .date {
+            font-size: 11px;
+            color: #e91e63;
+        }
+
+        .review-stars {
+            color: #e91e63;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .review-stars .empty {
+            color: #555;
+        }
+
+        .review-card .review-text {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background-color: #1a0a14;
+            padding: 50px 40px 30px;
+            border-top: 1px solid #3a1a2a;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 13px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #e91e63;
+        }
+
+        .footer .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer .logo i {
+            color: #e91e63;
+            font-size: 22px;
+        }
+
+        .footer .logo span {
+            color: #e91e63;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a1a2a;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cut"></i>
+            <span>Luxe Salon</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+        </ul>
+        <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Skin Care Treatments</h1>
+        <p>Achieve glowing, healthy skin with our expert treatments tailored to your needs.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <!-- SKIN CARE SERVICES -->
+    <section>
+        <h2>Skin Care Services</h2>
+        <div class="skincare-grid">
+            <div class="skincare-card">
+                <img src="img/facial.jpg" alt="Facial">
+                <h4>Facial</h4>
+                <p>Deep cleansing and hydration for a refreshed complexion.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/spa.jpg" alt="Clean-Up">
+                <h4>Clean-Up</h4>
+                <p>Quick and effective cleansing to remove impurities.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/makeup.jpg" alt="Acne Treatment">
+                <h4>Acne Treatment</h4>
+                <p>Targeted treatment to reduce acne and prevent breakouts.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/facial.jpg" alt="Anti-Aging">
+                <h4>Anti-Aging</h4>
+                <p>Rejuvenating treatments to minimize wrinkles and fine lines.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/spa.jpg" alt="Skin Brightening">
+                <h4>Skin Brightening</h4>
+                <p>Enhance your skin's natural radiance and even out skin tone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING TABLE -->
+    <div class="pricing-section">
+        <div class="pricing-row">
+            <div class="pricing-left">
+                <span class="pricing-label">Duration</span>
+                <span class="pricing-value">60 mins</span>
+            </div>
+            <div class="pricing-right">
+                <span class="pricing-label">Price</span>
+                <span class="pricing-value">$80</span>
+            </div>
+        </div>
+        <div class="pricing-row">
+            <div class="pricing-left">
+                <span class="pricing-label">Duration</span>
+                <span class="pricing-value">45 mins</span>
+            </div>
+            <div class="pricing-right">
+                <span class="pricing-label">Price</span>
+                <span class="pricing-value">$50</span>
+            </div>
+        </div>
+        <div class="pricing-row">
+            <div class="pricing-left">
+                <span class="pricing-label">Duration</span>
+                <span class="pricing-value">75 mins</span>
+            </div>
+            <div class="pricing-right">
+                <span class="pricing-label">Price</span>
+                <span class="pricing-value">$100</span>
+            </div>
+        </div>
+        <div class="pricing-row">
+            <div class="pricing-left">
+                <span class="pricing-label">Duration</span>
+                <span class="pricing-value">90 mins</span>
+            </div>
+            <div class="pricing-right">
+                <span class="pricing-label">Price</span>
+                <span class="pricing-value">$120</span>
+            </div>
+        </div>
+        <div class="pricing-row">
+            <div class="pricing-left">
+                <span class="pricing-label">Duration</span>
+                <span class="pricing-value">60 mins</span>
+            </div>
+            <div class="pricing-right">
+                <span class="pricing-label">Price</span>
+                <span class="pricing-value">$90</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMER TESTIMONIALS -->
+    <div class="testimonials-section">
+        <h2>Customer Testimonials</h2>
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="img/avatar.jpg" alt="Sophia Clark">
+                <div>
+                    <div class="name">Sophia Clark</div>
+                    <div class="date">2 months ago</div>
+                </div>
+            </div>
+            <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="review-text">I had the most amazing facial at Luxe Salon! My skin felt so refreshed and hydrated afterwards. The esthetician was very knowledgeable and made me feel comfortable throughout the entire process. Highly recommend!</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="img/avatar.jpg" alt="Emma Bennett">
+                <div>
+                    <div class="name">Emma Bennett</div>
+                    <div class="date">3 months ago</div>
+                </div>
+            </div>
+            <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <i class="far fa-star empty"></i>
+            </div>
+            <p class="review-text">The clean-up service was quick and effective. My skin felt much cleaner and smoother. The staff was friendly and professional. Will definitely be back!</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="img/avatar.jpg" alt="Olivia Carter">
+                <div>
+                    <div class="name">Olivia Carter</div>
+                    <div class="date">4 months ago</div>
+                </div>
+            </div>
+            <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="review-text">The anti-aging treatment was fantastic! I noticed a visible difference in my skin's firmness and texture. The salon has a relaxing atmosphere, and the service was top-notch. I'm very happy with the results.</p>
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <h2>Book Your Perfect Salon Appointment</h2>
+        <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cut"></i>
+                    <span>Luxe Salon</span>
+                </a>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Terms & Policies</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Home</h4>
+                <a href="#">Service</a>
+                <a href="membership.html">Membership</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>(+234) 8089466435</p>
+                <a href="mailto:agencycr@gmail.com">agencycr@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright, Luxe Salon 2022. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

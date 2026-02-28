@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Hair Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #1a0a14;
+            border-bottom: 1px solid #3a1a2a;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 24px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a.active,
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 300px;
+            background: url('img/hero.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 50px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #ddd;
+            margin-bottom: 20px;
+            max-width: 450px;
+            line-height: 1.6;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: #e91e63;
+            color: #fff;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 40px 40px 20px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* ========== FILTER ========== */
+        .filter-section {
+            padding: 30px 40px 10px;
+        }
+
+        .filter-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #555;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+
+        /* ========== SERVICES GRID ========== */
+        .hair-services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .hair-service-card {
+            text-align: left;
+            max-width: 130px;
+        }
+
+        .hair-service-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .hair-service-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .hair-service-card p {
+            font-size: 11px;
+            color: #aaa;
+            line-height: 1.4;
+        }
+
+        /* ========== FEATURED STYLISTS ========== */
+        .stylists-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stylist-card {
+            text-align: center;
+        }
+
+        .stylist-card img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .stylist-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stylist-card p {
+            font-size: 11px;
+            color: #e91e63;
+            max-width: 160px;
+        }
+
+        /* ========== TRENDING HAIRSTYLES ========== */
+        .hairstyles-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .hairstyle-card img {
+            width: 180px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .hairstyle-card p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ========== CUSTOMER REVIEWS ========== */
+        .reviews-section {
+            padding: 40px 40px;
+        }
+
+        .reviews-section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .review-card {
+            margin-bottom: 25px;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .review-header img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-header .name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .review-header .date {
+            font-size: 11px;
+            color: #e91e63;
+        }
+
+        .review-stars {
+            color: #e91e63;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .review-stars .empty {
+            color: #555;
+        }
+
+        .review-card .review-text {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .hair-service-card.hidden {
+            display: none;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cut"></i>
+            <span>Luxe Salon</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+        </ul>
+        <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Hair Cut & Hair Care Services</h1>
+        <p>Experience the latest trends and professional styling with our expert team. Book your appointment today for a fresh new look.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <!-- FILTER SERVICES -->
+    <div class="filter-section">
+        <h2>Filter Services</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active">Women</button>
+            <button class="filter-btn">Men</button>
+            <button class="filter-btn">Kids</button>
+        </div>
+    </div>
+
+    <!-- OUR SERVICES -->
+    <section>
+        <h2>Our Services</h2>
+        <div class="hair-services-grid">
+            <div class="hair-service-card" data-category="women">
+                <img src="img/hair.jpg" alt="Women's Hair Cut">
+                <h4>Women's Hair Cut</h4>
+                <p>Trendy cuts tailored to your style</p>
+            </div>
+            <div class="hair-service-card" data-category="men">
+                <img src="img/hair.jpg" alt="Men's Hair Cut">
+                <h4>Men's Hair Cut</h4>
+                <p>Precision cuts for a sharp look</p>
+            </div>
+            <div class="hair-service-card" data-category="kids">
+                <img src="img/hair.jpg" alt="Kids Hair Cut">
+                <h4>Kids Hair Cut</h4>
+                <p>Fun and safe cuts for the little ones</p>
+            </div>
+            <div class="hair-service-card" data-category="women">
+                <img src="img/makeup.jpg" alt="Hair Styling">
+                <h4>Hair Styling</h4>
+                <p>Styling for any occasion</p>
+            </div>
+            <div class="hair-service-card" data-category="women">
+                <img src="img/facial.jpg" alt="Hair Coloring">
+                <h4>Hair Coloring</h4>
+                <p>Vibrant colors and highlights</p>
+            </div>
+            <div class="hair-service-card" data-category="women">
+                <img src="img/spa.jpg" alt="Hair Spa">
+                <h4>Hair Spa</h4>
+                <p>Relaxing treatments for healthy hair</p>
+            </div>
+            <div class="hair-service-card" data-category="women">
+                <img src="img/banner.jpg" alt="Hair Smoothening">
+                <h4>Hair Smoothening</h4>
+                <p>Smooth and manageable hair</p>
+            </div>
+            <div class="hair-service-card" data-category="women">
+                <img src="img/hero.jpg" alt="Hair Straightening">
+                <h4>Hair Straightening</h4>
+                <p>Sleek and straight hair</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED STYLISTS -->
+    <section>
+        <h2>Featured Stylists</h2>
+        <div class="stylists-grid">
+            <div class="stylist-card">
+                <img src="img/avatar.jpg" alt="Sophia Bennett">
+                <h3>Sophia Bennett</h3>
+                <p>Specializes in women's cuts and styling</p>
+            </div>
+            <div class="stylist-card">
+                <img src="img/avatar.jpg" alt="Ethan Carter">
+                <h3>Ethan Carter</h3>
+                <p>Expert in men's grooming and trends</p>
+            </div>
+            <div class="stylist-card">
+                <img src="img/avatar.jpg" alt="Olivia Harper">
+                <h3>Olivia Harper</h3>
+                <p>Coloring and treatment specialist</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING HAIRSTYLES -->
+    <section>
+        <h2>Trending Hairstyles</h2>
+        <div class="hairstyles-grid">
+            <div class="hairstyle-card">
+                <img src="img/hair.jpg" alt="Bob Cut">
+                <p>Bob Cut</p>
+            </div>
+            <div class="hairstyle-card">
+                <img src="img/makeup.jpg" alt="Layered Hair">
+                <p>Layered Hair</p>
+            </div>
+            <div class="hairstyle-card">
+                <img src="img/facial.jpg" alt="Pixie Cut">
+                <p>Pixie Cut</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <div class="reviews-section">
+        <h2>Customer Reviews</h2>
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="img/avatar.jpg" alt="Ava Thompson">
+                <div>
+                    <div class="name">Ava Thompson</div>
+                    <div class="date">1 month ago</div>
+                </div>
+            </div>
+            <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="review-text">Sophia gave me the best haircut I've ever had! She really understood what I wanted and the result was amazing.</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="img/avatar.jpg" alt="Liam Davis">
+                <div>
+                    <div class="name">Liam Davis</div>
+                    <div class="date">2 months ago</div>
+                </div>
+            </div>
+            <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <i class="far fa-star empty"></i>
+            </div>
+            <p class="review-text">Ethan is a great stylist. He gave me a stylish and modern haircut, but it was a bit pricey.</p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="img/avatar.jpg" alt="Chloe Wilson">
+                <div>
+                    <div class="name">Chloe Wilson</div>
+                    <div class="date">3 months ago</div>
+                </div>
+            </div>
+            <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="review-text">Olivia transformed my hair with a beautiful color treatment. I highly recommend her!</p>
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <h2>Book Your Perfect Salon Appointment</h2>
+        <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const serviceCards = document.querySelectorAll('.hair-service-card');
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                // Update active button
+                filterBtns.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+
+                var filter = btn.textContent.trim().toLowerCase();
+
+                // Show/hide cards based on category
+                serviceCards.forEach(function (card) {
+                    var categories = card.dataset.category;
+                    if (categories.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

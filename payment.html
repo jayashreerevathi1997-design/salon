@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Checkout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .payment-container {
+            width: 100%;
+            max-width: 520px;
+            background-color: #2a1220;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #3a1a2a;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid #3a1a2a;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 20px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== CHECKOUT BODY ========== */
+        .checkout-body {
+            padding: 25px 30px 20px;
+        }
+
+        .checkout-body h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* ========== MEMBERSHIP PLAN ========== */
+        .membership-plan {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .membership-info h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .membership-info .plan-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .membership-info .plan-desc {
+            font-size: 11px;
+            color: #e91e63;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+
+        .membership-card-img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ========== PAYMENT METHOD ========== */
+        .payment-method h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .method-bar {
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .method-bar.active {
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0;
+        }
+
+        /* ========== CARD FORM ========== */
+        .card-form {
+            background: #f5f5f5;
+            border-radius: 0 0 8px 8px;
+            padding: 15px 16px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .card-form.open {
+            display: block;
+        }
+
+        .card-form .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-form .checkbox-row input[type="checkbox"] {
+            accent-color: #333;
+            width: 14px;
+            height: 14px;
+        }
+
+        .card-form .checkbox-row label {
+            font-size: 12px;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card-form input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            margin-bottom: 8px;
+            background: #fff;
+        }
+
+        .card-form input[type="text"]::placeholder {
+            color: #aaa;
+        }
+
+        .card-form input[type="text"]:focus {
+            outline: 1px solid #e91e63;
+        }
+
+        .card-form .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-form .row input {
+            flex: 1;
+        }
+
+        /* ========== PAY BUTTON ========== */
+        .pay-btn-wrapper {
+            padding: 15px 30px 25px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .pay-btn:hover {
+            background-color: #c2185b;
+        }
+
+        /* ========== MODAL OVERLAY ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 14px;
+            padding: 35px 30px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            color: #333;
+        }
+
+        .modal h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a0a14;
+        }
+
+        .modal p {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modal hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin-bottom: 18px;
+        }
+
+        .modal-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .modal-details .detail-label {
+            font-size: 11px;
+            color: #e91e63;
+            margin-bottom: 3px;
+        }
+
+        .modal-details .detail-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modal .home-btn {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .modal .home-btn:hover {
+            background-color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Luxe Salon</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+            <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+        </nav>
+
+        <!-- CHECKOUT BODY -->
+        <div class="checkout-body">
+            <h2>Checkout</h2>
+
+            <!-- Membership Plan -->
+            <div class="membership-plan">
+                <div class="membership-info">
+                    <h3>Membership Plan</h3>
+                    <p class="plan-name">Gold Membership</p>
+                    <p class="plan-desc">Enjoy exclusive benefits with priority booking and 15% off on all services.</p>
+                </div>
+                <img src="img/banner.jpg" alt="Gold Membership Card" class="membership-card-img">
+            </div>
+
+            <!-- Payment Method -->
+            <div class="payment-method">
+                <h3>Payment Method</h3>
+                <div class="method-bar active" id="cardBar">Credit / Debit Card</div>
+                <div class="card-form open" id="cardForm">
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="cardCheck" checked>
+                        <label for="cardCheck">Credit / Debit Card</label>
+                    </div>
+                    <input type="text" placeholder="Card Number">
+                    <input type="text" placeholder="Cardholder Name">
+                    <div class="row">
+                        <input type="text" placeholder="Expiry Date">
+                        <input type="text" placeholder="CVV">
+                    </div>
+                </div>
+                <div class="method-bar" id="upiBar">UPI Payment</div>
+            </div>
+        </div>
+
+        <!-- PAY BUTTON -->
+        <div class="pay-btn-wrapper">
+            <button class="pay-btn">Pay & Activate Membership</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <h2>Membership Activated</h2>
+            <p>Your membership is now active and ready to use. Enjoy the benefits!</p>
+            <hr>
+            <div class="modal-details">
+                <div>
+                    <div class="detail-label">Card Number</div>
+                    <div class="detail-value">#1234567890</div>
+                </div>
+                <div>
+                    <div class="detail-label">Valid Till</div>
+                    <div class="detail-value">December 31, 2024</div>
+                </div>
+            </div>
+            <a href="index.html"><button class="home-btn">Go to Home</button></a>
+        </div>
+    </div>
+
+    <script>
+        var cardBar = document.getElementById('cardBar');
+        var upiBar = document.getElementById('upiBar');
+        var cardForm = document.getElementById('cardForm');
+        var payBtn = document.querySelector('.pay-btn');
+        var modal = document.getElementById('successModal');
+
+        cardBar.addEventListener('click', function () {
+            cardForm.classList.toggle('open');
+            cardBar.classList.toggle('active');
+        });
+
+        upiBar.addEventListener('click', function () {
+            cardForm.classList.remove('open');
+            cardBar.classList.remove('active');
+        });
+
+        payBtn.addEventListener('click', function () {
+            modal.classList.add('show');
+        });
+    </script>
+
+</body>
+</html>

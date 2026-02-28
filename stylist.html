@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Select a Stylist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .stylist-container {
+            width: 100%;
+            max-width: 520px;
+            background-color: #2a1220;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #3a1a2a;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid #3a1a2a;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 20px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== BODY ========== */
+        .stylist-body {
+            padding: 30px 25px;
+        }
+
+        .stylist-body h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .heading-underline {
+            width: 120px;
+            height: 3px;
+            background-color: #e91e63;
+            border-radius: 2px;
+            margin-bottom: 25px;
+        }
+
+        /* ========== STYLIST CARDS ========== */
+        .stylist-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .stylist-card.selected {
+            border-color: #e91e63;
+        }
+
+        .stylist-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .stylist-info .specialty {
+            font-size: 12px;
+            color: #e91e63;
+            margin-bottom: 12px;
+        }
+
+        .select-btn {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .select-btn:hover {
+            background-color: #c2185b;
+        }
+
+        .stylist-card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* ========== CONTINUE BUTTON ========== */
+        .continue-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 25px 25px;
+        }
+
+        .continue-btn {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .continue-btn:hover {
+            background-color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stylist-container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Luxe Salon</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+            <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+        </nav>
+
+        <!-- STYLIST LIST -->
+        <div class="stylist-body">
+            <h2>Select a Stylist</h2>
+            <div class="heading-underline"></div>
+
+            <div class="stylist-card" data-stylist="Ava Harper">
+                <div class="stylist-info">
+                    <h3>Ava Harper</h3>
+                    <p class="specialty">Specialty: Hair Coloring</p>
+                    <button class="select-btn">Select</button>
+                </div>
+                <img src="img/avatar.jpg" alt="Ava Harper">
+            </div>
+
+            <div class="stylist-card" data-stylist="Ethan Bennett">
+                <div class="stylist-info">
+                    <h3>Ethan Bennett</h3>
+                    <p class="specialty">Specialty: Hair Cutting</p>
+                    <button class="select-btn">Select</button>
+                </div>
+                <img src="img/avatar.jpg" alt="Ethan Bennett">
+            </div>
+
+            <div class="stylist-card" data-stylist="Olivia Carter">
+                <div class="stylist-info">
+                    <h3>Olivia Carter</h3>
+                    <p class="specialty">Specialty: Hair Styling</p>
+                    <button class="select-btn">Select</button>
+                </div>
+                <img src="img/avatar.jpg" alt="Olivia Carter">
+            </div>
+        </div>
+
+        <!-- CONTINUE BUTTON -->
+        <div class="continue-wrapper">
+            <button class="continue-btn" onclick="window.location.href='booking.html'">Continue with Selected Stylist</button>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.stylist-card');
+
+        cards.forEach(function (card) {
+            card.addEventListener('click', function () {
+                // Remove selected from all
+                cards.forEach(function (c) {
+                    c.classList.remove('selected');
+                });
+                // Add selected to clicked card
+                card.classList.add('selected');
+            });
+        });
+    </script>
+
+</body>
+</html>

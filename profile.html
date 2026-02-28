@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #1a0a14;
+            border: 1px solid #3a1a2a;
+            border-radius: 30px;
+            margin-bottom: 40px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 20px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== PROFILE HEADER ========== */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 10px;
+            margin-bottom: 35px;
+        }
+
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e91e63;
+        }
+
+        .profile-header .name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .profile-header .email {
+            font-size: 13px;
+            color: #e91e63;
+        }
+
+        /* ========== UPCOMING BOOKINGS ========== */
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 0 10px;
+            margin-bottom: 8px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background-color: #3a1a2a;
+            margin: 0 10px 25px;
+        }
+
+        /* ========== BOOKING CARD ========== */
+        .booking-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10px;
+            border-bottom: 1px solid #3a1a2a;
+        }
+
+        .booking-card:last-of-type {
+            border-bottom: none;
+        }
+
+        .booking-info .booking-id {
+            font-size: 11px;
+            color: #e91e63;
+            margin-bottom: 4px;
+        }
+
+        .booking-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .booking-info .booking-meta {
+            font-size: 11px;
+            color: #e91e63;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .booking-info .booking-meta span {
+            color: #fff;
+        }
+
+        .action-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 6px 18px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: #e91e63;
+            border-color: #e91e63;
+        }
+
+        .booking-card img {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* ========== LOGOUT ========== */
+        .logout-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+        }
+
+        .logout-btn {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Luxe Salon</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+            <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+        </nav>
+
+        <!-- PROFILE HEADER -->
+        <div class="profile-header">
+            <img src="img/avatar.jpg" alt="Sophia Bennett">
+            <div>
+                <div class="name">Sophia Bennett</div>
+                <div class="email">sophia.bennett@email.com</div>
+            </div>
+        </div>
+
+        <!-- UPCOMING BOOKINGS -->
+        <div class="section-title">Upcoming Bookings</div>
+        <div class="section-divider"></div>
+
+        <div class="booking-card">
+            <div class="booking-info">
+                <div class="booking-id">Booking ID: #12345</div>
+                <h3>Haircut & Style</h3>
+                <div class="booking-meta">
+                    Date: July 15, 2024 · Time: 2:00 PM · Stylist: Emily Carter · Status: <span>Confirmed</span>
+                </div>
+                <button class="action-btn">Cancel</button>
+            </div>
+            <img src="img/hair.jpg" alt="Haircut & Style">
+        </div>
+
+        <div class="booking-card">
+            <div class="booking-info">
+                <div class="booking-id">Booking ID: #67890</div>
+                <h3>Manicure</h3>
+                <div class="booking-meta">
+                    Date: July 22, 2024 · Time: 10:00 AM · Stylist: Olivia Davis · Status: <span>Confirmed</span>
+                </div>
+                <button class="action-btn">Reschedule</button>
+            </div>
+            <img src="img/spa.jpg" alt="Manicure">
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="logout-wrapper">
+            <a href="index.html"><button class="logout-btn">Logout</button></a>
+        </div>
+    </div>
+
+</body>
+</html>

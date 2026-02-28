@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #2a1220;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            border: 1px solid #e91e63;
+            border-radius: 30px;
+            margin: 15px 30px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 24px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== BOOKING FORM ========== */
+        .booking-body {
+            padding: 40px 50px;
+        }
+
+        .booking-body h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            max-width: 850px;
+        }
+
+        .form-group-header label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            background: transparent;
+            color: #aaa;
+            border: 1px solid #aaa;
+            padding: 5px 18px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            color: #e91e63;
+            border-color: #e91e63;
+        }
+
+        .custom-select-wrapper {
+            position: relative;
+            max-width: 420px;
+        }
+
+        .custom-select-btn {
+            width: 100%;
+            padding: 14px 18px;
+            background: #fff;
+            color: #999;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .custom-select-btn.selected {
+            color: #333;
+        }
+
+        .custom-select-btn i {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .custom-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        .custom-dropdown.open {
+            display: block;
+        }
+
+        .custom-dropdown .option {
+            padding: 12px 18px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .custom-dropdown .option:hover {
+            background: #f5f5f5;
+        }
+
+        .form-input {
+            max-width: 420px;
+            width: 100%;
+            padding: 14px 18px;
+            background: #fff;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-input::placeholder {
+            color: #999;
+        }
+
+        .form-input:focus {
+            outline: 2px solid #e91e63;
+        }
+
+        /* ========== TOTAL & PROCEED ========== */
+        .total-section {
+            padding: 0 50px 50px;
+        }
+
+        .total-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        .total-bar span {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .proceed-wrapper {
+            text-align: center;
+            max-width: 850px;
+        }
+
+        .proceed-btn {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 14px 50px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .proceed-btn:hover {
+            background-color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cut"></i>
+            <span>Luxe Salon</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+        </ul>
+        <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+    </nav>
+
+    <!-- BOOKING FORM -->
+    <div class="booking-body">
+        <h2>Your booking</h2>
+
+        <!-- Service -->
+        <div class="form-group">
+            <div class="form-group-header">
+                <label>Service</label>
+                <button class="edit-btn">Edit</button>
+            </div>
+            <div class="custom-select-wrapper">
+                <div class="custom-select-btn selected" id="serviceBtn">
+                    <span>Spa</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown" id="serviceDropdown">
+                    <div class="option" data-value="Haircut">Haircut</div>
+                    <div class="option" data-value="Skin Care">Skin Care</div>
+                    <div class="option" data-value="Spa">Spa</div>
+                    <div class="option" data-value="Make up">Make up</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stylist -->
+        <div class="form-group">
+            <div class="form-group-header">
+                <label>Stylist</label>
+                <button class="edit-btn">Edit</button>
+            </div>
+            <input type="text" class="form-input" placeholder="Select Stylish" onclick="window.location.href='stylist.html'" readonly style="cursor:pointer;">
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+            <div class="form-group-header">
+                <label>Date</label>
+                <button class="edit-btn">Edit</button>
+            </div>
+            <input type="date" class="form-input" placeholder="Select date">
+        </div>
+
+        <!-- Time -->
+        <div class="form-group">
+            <div class="form-group-header">
+                <label>Time</label>
+                <button class="edit-btn">Edit</button>
+            </div>
+            <input type="time" class="form-input" placeholder="Select time">
+        </div>
+    </div>
+
+    <!-- TOTAL & PROCEED -->
+    <div class="total-section">
+        <div class="total-bar">
+            <span>Total</span>
+            <span>$120</span>
+        </div>
+        <div class="proceed-wrapper">
+            <a href="payment.html"><button class="proceed-btn">Proceed to Payment</button></a>
+        </div>
+    </div>
+
+    <script>
+        const serviceBtn = document.getElementById('serviceBtn');
+        const serviceDropdown = document.getElementById('serviceDropdown');
+
+        serviceBtn.addEventListener('click', function () {
+            serviceDropdown.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.custom-dropdown .option').forEach(function (option) {
+            option.addEventListener('click', function () {
+                serviceBtn.querySelector('span').textContent = this.dataset.value;
+                serviceBtn.classList.add('selected');
+                serviceDropdown.classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!serviceBtn.contains(e.target) && !serviceDropdown.contains(e.target)) {
+                serviceDropdown.classList.remove('open');
+            }
+        });
+    </script>
+
+</body>
+</html>

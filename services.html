@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #1a0a14;
+            border: 1px solid #3a1a2a;
+            border-radius: 30px;
+            margin: 15px 30px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 24px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a.active,
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 40px 40px 20px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* ========== OUR SERVICES ========== */
+        .services-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .service-card {
+            text-align: left;
+        }
+
+        .service-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ========== FEATURED STYLISTS ========== */
+        .stylists-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stylist-card {
+            text-align: center;
+        }
+
+        .stylist-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .stylist-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stylist-card p {
+            font-size: 11px;
+            color: #e91e63;
+            max-width: 160px;
+        }
+
+        /* ========== POPULAR HAIRSTYLES ========== */
+        .hairstyles-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .hairstyle-card img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .hairstyle-card p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ========== SKIN CARE SERVICES ========== */
+        .skincare-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .skincare-card {
+            text-align: left;
+            max-width: 140px;
+        }
+
+        .skincare-card img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .skincare-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .skincare-card p {
+            font-size: 11px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        /* ========== MAKEUP ARTISTS ========== */
+        .artists-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .artist-card {
+            text-align: left;
+        }
+
+        .artist-card img {
+            width: 140px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .artist-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .artist-card .rating {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: #e91e63;
+            color: #fff;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background-color: #1a0a14;
+            padding: 50px 40px 30px;
+            border-top: 1px solid #3a1a2a;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 13px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #e91e63;
+        }
+
+        .footer .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer .logo i {
+            color: #e91e63;
+            font-size: 22px;
+        }
+
+        .footer .logo span {
+            color: #e91e63;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a1a2a;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cut"></i>
+            <span>Luxe Salon</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+        </ul>
+        <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+    </nav>
+
+    <!-- OUR SERVICES -->
+    <section>
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <a href="hair.html" class="service-card">
+                <img src="img/hair.jpg" alt="Hair">
+                <p>Hair</p>
+            </a>
+            <a href="facial.html" class="service-card">
+                <img src="img/facial.jpg" alt="Facial">
+                <p>Facial</p>
+            </a>
+            <a href="spa.html" class="service-card">
+                <img src="img/spa.jpg" alt="Spa">
+                <p>Spa</p>
+            </a>
+            <a href="makeup.html" class="service-card">
+                <img src="img/makeup.jpg" alt="Makeup">
+                <p>Makeup</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- FEATURED STYLISTS -->
+    <section>
+        <h2>Featured Stylists</h2>
+        <div class="stylists-grid">
+            <div class="stylist-card">
+                <img src="img/avatar.jpg" alt="Sophia Bennett">
+                <h3>Sophia Bennett</h3>
+                <p>Specializes in women's cuts and styling</p>
+            </div>
+            <div class="stylist-card">
+                <img src="img/avatar.jpg" alt="Ethan Carter">
+                <h3>Ethan Carter</h3>
+                <p>Expert in men's grooming and trends</p>
+            </div>
+            <div class="stylist-card">
+                <img src="img/avatar.jpg" alt="Olivia Harper">
+                <h3>Olivia Harper</h3>
+                <p>Coloring and treatment specialist</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR HAIRSTYLES -->
+    <section>
+        <h2>Popular Hairstyles</h2>
+        <div class="hairstyles-grid">
+            <div class="hairstyle-card">
+                <img src="img/hair.jpg" alt="Bob Cut">
+                <p>Bob Cut</p>
+            </div>
+            <div class="hairstyle-card">
+                <img src="img/makeup.jpg" alt="Layered Hair">
+                <p>Layered Hair</p>
+            </div>
+            <div class="hairstyle-card">
+                <img src="img/facial.jpg" alt="Pixie Cut">
+                <p>Pixie Cut</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKIN CARE SERVICES -->
+    <section>
+        <h2>Skin Care Services</h2>
+        <div class="skincare-grid">
+            <div class="skincare-card">
+                <img src="img/facial.jpg" alt="Facial">
+                <h4>Facial</h4>
+                <p>Deep cleansing and hydration for a refreshed complexion.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/spa.jpg" alt="Clean-Up">
+                <h4>Clean-Up</h4>
+                <p>Quick and effective cleansing to remove impurities.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/facial.jpg" alt="Acne Treatment">
+                <h4>Acne Treatment</h4>
+                <p>Targeted treatment to reduce acne and prevent breakouts.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/makeup.jpg" alt="Anti-Aging">
+                <h4>Anti-Aging</h4>
+                <p>Rejuvenating treatments to minimize wrinkles and fine lines.</p>
+            </div>
+            <div class="skincare-card">
+                <img src="img/facial.jpg" alt="Skin Brightening">
+                <h4>Skin Brightening</h4>
+                <p>Enhance your skin's natural radiance and even out skin tone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEET OUR MAKEUP ARTISTS -->
+    <section>
+        <h2>Meet Our Makeup Artists</h2>
+        <div class="artists-grid">
+            <div class="artist-card">
+                <img src="img/avatar.jpg" alt="Sophia Bennett">
+                <h4>Sophia Bennett</h4>
+                <span class="rating">4.9 (120 reviews)</span>
+            </div>
+            <div class="artist-card">
+                <img src="img/avatar.jpg" alt="Olivia Carter">
+                <h4>Olivia Carter</h4>
+                <span class="rating">4.8 (95 reviews)</span>
+            </div>
+            <div class="artist-card">
+                <img src="img/avatar.jpg" alt="Isabella Hayes">
+                <h4>Isabella Hayes</h4>
+                <span class="rating">4.7 (110 reviews)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <h2>Book Your Perfect Salon Appointment</h2>
+        <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cut"></i>
+                    <span>Luxe Salon</span>
+                </a>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Terms & Policies</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Home</h4>
+                <a href="#">Service</a>
+                <a href="membership.html">Membership</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>(+234) 8089466435</p>
+                <a href="mailto:agencycr@gmail.com">agencycr@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright, Luxe Salon 2022. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

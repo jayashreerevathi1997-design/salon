@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #1a0a14;
+            border-bottom: 1px solid #3a1a2a;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 24px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a.active,
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .login-btn {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .navbar .login-btn:hover {
+            background-color: #c2185b;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            height: 380px;
+            background: url('img/hero.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+            max-width: 500px;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: #e91e63;
+            color: #fff;
+        }
+
+        /* ========== SECTIONS COMMON ========== */
+        section {
+            padding: 50px 40px;
+        }
+
+        section h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* ========== OUR SERVICES ========== */
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .service-card {
+            text-align: left;
+        }
+
+        .service-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .services-grid {
+                justify-content: center;
+            }
+
+            .service-card img {
+                width: 130px;
+                height: 130px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                gap: 15px;
+            }
+
+            .service-card img {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        /* ========== WHY CHOOSE US ========== */
+        .features-grid {
+            display: flex;
+            gap: 20px;
+        }
+
+        .feature-card {
+            flex: 1;
+            border: 1px solid #3a1a2a;
+            border-radius: 12px;
+            padding: 25px 20px;
+            background-color: #1e0e18;
+        }
+
+        .feature-card .icon {
+            font-size: 22px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonial-card {
+            border: 1px solid #3a1a2a;
+            border-radius: 12px;
+            padding: 25px;
+            background-color: #1e0e18;
+            max-width: 700px;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-header .name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .testimonial-header .date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .stars {
+            color: #e91e63;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-card .review-text {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-actions {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .testimonial-actions i {
+            margin-right: 5px;
+        }
+
+        /* ========== BANNER ========== */
+        .banner {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background-color: #1a0a14;
+            padding: 50px 40px 30px;
+            border-top: 1px solid #3a1a2a;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 13px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #e91e63;
+        }
+
+        .footer .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer .logo i {
+            color: #e91e63;
+            font-size: 22px;
+        }
+
+        .footer .logo span {
+            color: #e91e63;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e91e63;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a1a2a;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cut"></i>
+            <span>Luxe Salon</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+        </ul>
+        <a href="profile.html"><button class="login-btn">Login</button></a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Book Your Perfect Salon Appointment</h1>
+        <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <!-- OUR SERVICES -->
+    <section>
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <a href="hair.html" class="service-card">
+                <img src="img/hair.jpg" alt="Hair">
+                <p>Hair</p>
+            </a>
+            <a href="facial.html" class="service-card">
+                <img src="img/facial.jpg" alt="Facial">
+                <p>Facial</p>
+            </a>
+            <a href="spa.html" class="service-card">
+                <img src="img/spa.jpg" alt="Spa">
+                <p>Spa</p>
+            </a>
+            <a href="makeup.html" class="service-card">
+                <img src="img/makeup.jpg" alt="Makeup">
+                <p>Makeup</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section>
+        <h2>Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-scissors"></i></div>
+                <h3>Expert Stylists</h3>
+                <p>Our team of highly skilled stylists are passionate about creating stunning looks tailored to your individual style.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                <h3>Affordable Pricing</h3>
+                <p>We offer competitive pricing without compromising on quality, ensuring you receive exceptional value.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Hygienic</h3>
+                <p>We maintain the highest standards of cleanliness and hygiene to ensure a safe and comfortable experience.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>Easy Booking</h3>
+                <p>Our user friendly online booking system makes it easy to schedule your appointments at your convenience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+        <h2>Testimonials</h2>
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <img src="img/avatar.jpg" alt="Sophia Bennett">
+                <div>
+                    <div class="name">Sophia Bennett</div>
+                    <div class="date">2 months ago</div>
+                </div>
+            </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="review-text">I had an amazing experience at Luxe Salon! The staff was incredibly friendly and professional, and I absolutely loved my new haircut. I highly recommend this salon to anyone looking for top-notch service and a stylish, modern look.</p>
+            <div class="testimonial-actions">
+                <span><i class="fas fa-thumbs-up"></i> 10</span>
+                <span><i class="fas fa-comment"></i> 1</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER IMAGE -->
+    <div class="banner">
+        <img src="img/banner.jpg" alt="Salon Interior">
+    </div>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <h2>Book Your Perfect Salon Appointment</h2>
+        <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+        <div class="btn-group">
+            <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+            <a href="membership.html"><button class="btn-outline">Get Membership</button></a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cut"></i>
+                    <span>Luxe Salon</span>
+                </a>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Terms & Policies</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Home</h4>
+                <a href="#">Service</a>
+                <a href="membership.html">Membership</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>(+234) 8089466435</p>
+                <a href="mailto:agencycr@gmail.com">agencycr@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright, Luxe Salon 2022. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

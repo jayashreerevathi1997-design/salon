@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Makeup Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0a14;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #1a0a14;
+            border: 1px solid #3a1a2a;
+            border-radius: 30px;
+            margin: 15px 30px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            color: #e91e63;
+            font-size: 24px;
+        }
+
+        .navbar .logo span {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a.active,
+        .navbar .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .navbar .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e91e63;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 300px;
+            background: url('img/makeup.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 50px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #ddd;
+            margin-bottom: 20px;
+            max-width: 520px;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background-color: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 40px 40px 20px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* ========== MAKEUP SERVICE CARDS ========== */
+        .makeup-service-card {
+            display: flex;
+            background-color: #2a1220;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #3a1a2a;
+        }
+
+        .makeup-service-card img {
+            width: 280px;
+            height: 220px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .makeup-service-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .makeup-service-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .makeup-service-details .description {
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .makeup-service-details .meta {
+            font-size: 11px;
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .book-now-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #e91e63;
+            padding: 6px 18px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            align-self: flex-end;
+        }
+
+        .book-now-btn:hover {
+            background-color: #e91e63;
+        }
+
+        /* ========== MEET OUR MAKEUP ARTISTS ========== */
+        .artists-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .artist-card {
+            text-align: left;
+        }
+
+        .artist-card img {
+            width: 140px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .artist-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .artist-card .rating {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        /* ========== BEFORE & AFTER ========== */
+        .before-after-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .before-after-grid img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cut"></i>
+            <span>Luxe Salon</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+        </ul>
+        <a href="profile.html"><img src="img/avatar.jpg" alt="Profile" class="avatar"></a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Professional Makeup Services</h1>
+        <p>Enhance your natural beauty with our expert makeup artists. From bridal to everyday looks, we create stunning, long-lasting makeup tailored to your style and preferences.</p>
+        <a href="booking.html"><button class="btn-primary">Book Appointment</button></a>
+    </section>
+
+    <!-- OUR MAKEUP SERVICES -->
+    <section>
+        <h2>Our Makeup Services</h2>
+
+        <div class="makeup-service-card">
+            <img src="img/makeup.jpg" alt="Bridal Makeup">
+            <div class="makeup-service-details">
+                <h3>Bridal Makeup</h3>
+                <p class="description">Look radiant on your special day with our bespoke bridal makeup service. Includes consultation, trial, and application on the wedding day.</p>
+                <p class="meta">Price: $450 | Duration: 3 hours | Style: Classic, Glamorous, Natural</p>
+                <a href="booking.html"><button class="book-now-btn">Book Now</button></a>
+            </div>
+        </div>
+
+        <div class="makeup-service-card">
+            <img src="img/facial.jpg" alt="Party Makeup">
+            <div class="makeup-service-details">
+                <h3>Party Makeup</h3>
+                <p class="description">Get ready to shine at any event with our party makeup service. Perfect for birthdays, galas, and special occasions.</p>
+                <p class="meta">Price: $200 | Duration: 1.5 hours | Style: Bold, Chic, Trendy</p>
+                <a href="booking.html"><button class="book-now-btn">Book Now</button></a>
+            </div>
+        </div>
+
+        <div class="makeup-service-card">
+            <img src="img/hair.jpg" alt="Engagement Makeup">
+            <div class="makeup-service-details">
+                <h3>Engagement Makeup</h3>
+                <p class="description">Capture the perfect engagement photos with our flawless makeup service. Designed to enhance your features and ensure you look your best.</p>
+                <p class="meta">Price: $300 | Duration: 2 hours | Style: Romantic, Soft Glam, Natural</p>
+                <a href="booking.html"><button class="book-now-btn">Book Now</button></a>
+            </div>
+        </div>
+
+        <div class="makeup-service-card">
+            <img src="img/banner.jpg" alt="Natural Makeup">
+            <div class="makeup-service-details">
+                <h3>Natural Makeup</h3>
+                <p class="description">Enhance your everyday look with our natural makeup service. Subtle and refined, perfect for a polished yet effortless appearance.</p>
+                <p class="meta">Price: $150 | Duration: 1 hour | Style: Minimalist, Fresh, Radiant</p>
+                <a href="booking.html"><button class="book-now-btn">Book Now</button></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEET OUR MAKEUP ARTISTS -->
+    <section>
+        <h2>Meet Our Makeup Artists</h2>
+        <div class="artists-grid">
+            <div class="artist-card">
+                <img src="img/avatar.jpg" alt="Sophia Bennett">
+                <h4>Sophia Bennett</h4>
+                <span class="rating">4.9 (120 reviews)</span>
+            </div>
+            <div class="artist-card">
+                <img src="img/avatar.jpg" alt="Olivia Carter">
+                <h4>Olivia Carter</h4>
+                <span class="rating">4.8 (95 reviews)</span>
+            </div>
+            <div class="artist-card">
+                <img src="img/avatar.jpg" alt="Isabella Hayes">
+                <h4>Isabella Hayes</h4>
+                <span class="rating">4.7 (110 reviews)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE & AFTER -->
+    <section>
+        <h2>Before & After</h2>
+        <div class="before-after-grid">
+            <img src="img/facial.jpg" alt="Before">
+            <img src="img/makeup.jpg" alt="After">
+        </div>
+    </section>
+
+</body>
+</html>
